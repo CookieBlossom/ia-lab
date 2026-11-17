@@ -181,7 +181,6 @@ body {
     transition: transform 0.3s, opacity 0.3s;
 }
 
-/* 🔑 Tarjetas ocultas por filtro */
 .coffee-card.hidden {
     display: none;
 }
@@ -290,8 +289,6 @@ body {
     letter-spacing: 2px;
     font-weight: 500;
 }
-
-/* 🔑 Great Vibes: cursiva elegante y refinada */
 .promo-title {
     font-size: 24px;
     color: var(--coffee-dark);

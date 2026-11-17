@@ -1,0 +1,303 @@
+/* RESET Y VARIABLES */
+:root {
+    --bg-color: #F9F7FC;       /* Morado pálido casi blanco */
+    --purple-dark: #1a0a2e;    /* Morado muy oscuro */
+    --purple-mid: #2E1065;     /* Morado oscuro */
+    --purple-accent: #4C1D95;  /* Morado medio */
+    --purple-pale: #F3E8FF;    /* Morado pálido para tarjetas */
+    --text-color: #1a0a2e;     /* Texto muy oscuro */
+    --white: #FFFFFF;
+    --max-pad: 1rem;           /* 16px máximo de padding */
+    --max-title: 32px;         /* 32px máximo para títulos */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Italiana', serif;
+    font-weight: 400; /* Italiana no tiene muchos pesos, es fina por naturaleza */
+    color: var(--purple-dark);
+    font-size: clamp(1.5rem, 4vw, var(--max-title));
+    letter-spacing: 0.5px;
+}
+
+h4 {
+    font-size: clamp(1.1rem, 2.5vw, 20px);
+}
+
+p {
+    font-size: clamp(0.9rem, 2vw, 16px);
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--max-pad);
+    background: var(--white);
+    box-shadow: 0 2px 8px rgba(26, 10, 46, 0.08);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--purple-dark);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.main-container {
+    padding: var(--max-pad);
+    display: flex;
+    flex-direction: column;
+    gap: var(--max-pad);
+}
+
+/* PARTE 1: PROMO */
+.promo {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.promo-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Imagen de arquitectura abstracta oscura que funciona bien en cuadrados y rectángulos */
+    background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
+    z-index: 0;
+}
+
+/* Capa oscura sobre la imagen para leer el texto */
+.promo-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(19, 1, 41, 0.9), rgba(26, 10, 46, 0.6));
+}
+
+.promo-content {
+    position: relative;
+    z-index: 1;
+    padding: var(--max-pad);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+
+.promo-logo .logo-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.promo-logo .logo-text {
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+.promo-title {
+    font-size: clamp(2rem, 5vw, var(--max-title));
+    line-height: 1.2;
+    color: var(--white);
+}
+
+.promo-subtitle {
+    font-size: 1.1rem;
+    color: #E9D5FF;
+}
+
+/* PARTE 2: ABOUT */
+.about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--max-pad);
+}
+
+.about-left, .about-right {
+    flex: 1 1 300px;
+    padding: var(--max-pad);
+}
+
+.about-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--purple-mid);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    width: fit-content;
+    text-align: center;
+}
+
+/* PARTE 3: FEATURES */
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--max-pad);
+}
+
+.features-left {
+    flex: 1 1 300px;
+    display: flex;
+}
+
+.card-pale {
+    width: 100%;
+    background: var(--purple-pale);
+    padding: var(--max-pad);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.features-right {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--max-pad);
+}
+
+.feature-card {
+    flex: 1;
+    padding: var(--max-pad);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #8246af, #7f4cd7);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(26, 10, 46, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.feature-card h4 {
+    color: var(--white);
+}
+
+/* PARTE 4: PARTNERS */
+.partners {
+    padding: var(--max-pad);
+    background: var(--white);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.partners-title {
+    text-align: center;
+    font-size: clamp(1.2rem, 3vw, 24px);
+}
+
+.partners-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: var(--max-pad);
+}
+
+.partner-logo {
+    flex: 1 1 100px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--purple-dark);
+    opacity: 0.6;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* PARTE 5: REDIRECT */
+.redirect {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--max-pad);
+}
+
+.redirect-card {
+    flex: 1 1 300px;
+    padding: var(--max-pad);
+    border-radius: 16px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--white);
+}
+
+.redirect-business {
+    background: linear-gradient(160deg, rgba(26, 10, 46, 0.9), rgba(46, 16, 101, 0.95)),
+                url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800') center/cover;
+}
+
+.redirect-usecases {
+    background: linear-gradient(135deg, var(--purple-dark), var(--purple-mid));
+}
+
+.redirect-card h3 {
+    color: var(--white);
+}
+
+.redirect-card p {
+    color: #E9D5FF;
+}
