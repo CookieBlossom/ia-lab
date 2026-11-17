@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Aroma - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Great Vibes: cursiva elegante para el título -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ============ SECCIÓN 1: HERO ============ -->
+    <header class="hero">
+        <nav class="navbar">
+            <div class="nav-logo">☕ Café Aroma</div>
+            <ul class="nav-menu">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Menú</a></li>
+                <li><a href="#">Nosotros</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <h1>El mejor café de la ciudad</h1>
+            <p>Despierta tus sentidos con cada sorbo</p>
+        </div>
+    </header>
+
+    <!-- ============ SECCIÓN 2: MENÚ ============ -->
+    <section class="menu-section">
+        <div class="menu-header">
+            <h2 class="section-title">Nuestro Menú</h2>
+            <p class="section-subtitle">Descubre nuestras especialidades</p>
+        </div>
+
+        <!-- Filtros con data-filter -->
+        <div class="filters-container">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="caliente">Calientes</button>
+            <button class="filter-btn" data-filter="frio">Fríos</button>
+            <button class="filter-btn" data-filter="especial">Especiales</button>
+            <button class="filter-btn" data-filter="postre">Postres</button>
+        </div>
+
+        <!-- Carrusel Fila 1 -->
+        <div class="carousel-wrapper">
+            <button class="arrow arrow-left" data-row="row1">‹</button>
+            <div class="cards-row" id="row1">
+                <article class="coffee-card" data-category="caliente">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" alt="Espresso">
+                    <div class="card-info">
+                        <h3 class="card-title">Espresso Clásico</h3>
+                        <p class="card-price">$3.50</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+                <article class="coffee-card" data-category="caliente">
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400" alt="Cappuccino">
+                    <div class="card-info">
+                        <h3 class="card-title">Cappuccino</h3>
+                        <p class="card-price">$4.20</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+                <article class="coffee-card" data-category="caliente">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=400" alt="Latte">
+                    <div class="card-info">
+                        <h3 class="card-title">Latte</h3>
+                        <p class="card-price">$4.50</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+                <article class="coffee-card" data-category="especial">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400" alt="Mocha">
+                    <div class="card-info">
+                        <h3 class="card-title">Mocha</h3>
+                        <p class="card-price">$4.80</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+                <article class="coffee-card" data-category="caliente">
+                    <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=400" alt="Americano">
+                    <div class="card-info">
+                        <h3 class="card-title">Americano</h3>
+                        <p class="card-price">$3.80</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+            </div>
+            <button class="arrow arrow-right" data-row="row1">›</button>
+        </div>
+
+        <!-- Carrusel Fila 2 -->
+        <div class="carousel-wrapper">
+            <button class="arrow arrow-left" data-row="row2">‹</button>
+            <div class="cards-row" id="row2">
+                <article class="coffee-card" data-category="frio">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400" alt="Iced Latte">
+                    <div class="card-info">
+                        <h3 class="card-title">Iced Latte</h3>
+                        <p class="card-price">$5.00</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+                <article class="coffee-card" data-category="frio especial">
+                    <img src="https://images.unsplash.com/photo-1461988320302-91bde64fc8e4?w=400" alt="Frappé">
+                    <div class="card-info">
+                        <h3 class="card-title">Frappé</h3>
+                        <p class="card-price">$5.50</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+                <article class="coffee-card" data-category="caliente">
+                    <img src="https://images.unsplash.com/photo-1578374173703-7e0b8c91e6a7?w=400" alt="Macchiato">
+                    <div class="card-info">
+                        <h3 class="card-title">Macchiato</h3>
+                        <p class="card-price">$4.30</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+                <article class="coffee-card" data-category="especial postre">
+                    <img src="https://images.unsplash.com/photo-1586195831800-67904d836d53?w=400" alt="Affogato">
+                    <div class="card-info">
+                        <h3 class="card-title">Affogato</h3>
+                        <p class="card-price">$5.20</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+                <article class="coffee-card" data-category="frio">
+                    <img src="https://images.unsplash.com/photo-1579888944880-d98341245702?w=400" alt="Cold Brew">
+                    <div class="card-info">
+                        <h3 class="card-title">Cold Brew</h3>
+                        <p class="card-price">$4.90</p>
+                        <button class="add-btn">+ Añadir</button>
+                    </div>
+                </article>
+            </div>
+            <button class="arrow arrow-right" data-row="row2">›</button>
+        </div>
+    </section>
+
+    <!-- ============ SECCIÓN 3: PROMOCIÓN ============ -->
+    <section class="promo-section">
+        <div class="promo-content">
+            <div class="promo-text">
+                <p class="promo-new">NEW DRINK</p>
+                <h2 class="promo-title">Iced Latte</h2>
+                <p class="promo-description">
+                    Refresca tu día con nuestro nuevo Iced Latte artesanal, 
+                    preparado con granos seleccionados y leche cremosa. 
+                    Una experiencia única en cada sorbo.
+                </p>
+                <div class="promo-cards">
+                    <div class="promo-card discount">
+                        <span class="card-label">Descuento</span>
+                        <span class="card-value">20% OFF</span>
+                    </div>
+                    <div class="promo-card stock">
+                        <span class="card-label">Disponibles</span>
+                        <span class="card-value">50 uds</span>
+                    </div>
+                </div>
+            </div>
+            <div class="promo-image">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Iced Latte">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ============ CARRUSEL ============
+        function updateArrows(rowId) {
+            const row = document.getElementById(rowId);
+            const leftArrow = document.querySelector(`.arrow-left[data-row="${rowId}"]`);
+            const rightArrow = document.querySelector(`.arrow-right[data-row="${rowId}"]`);
+
+            const hasScroll = row.scrollWidth > row.clientWidth + 1;
+
+            if (!hasScroll) {
+                leftArrow.style.display = 'none';
+                rightArrow.style.display = 'none';
+            } else {
+                leftArrow.style.display = 'flex';
+                rightArrow.style.display = 'flex';
+
+                const atStart = row.scrollLeft <= 1;
+                const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+                leftArrow.style.opacity = atStart ? '0.3' : '1';
+                leftArrow.style.pointerEvents = atStart ? 'none' : 'auto';
+                rightArrow.style.opacity = atEnd ? '0.3' : '1';
+                rightArrow.style.pointerEvents = atEnd ? 'none' : 'auto';
+            }
+        }
+
+        function initCarousels() {
+            document.querySelectorAll('.cards-row').forEach(row => {
+                updateArrows(row.id);
+                row.addEventListener('scroll', () => updateArrows(row.id));
+            });
+        }
+
+        window.addEventListener('load', initCarousels);
+        window.addEventListener('resize', () => {
+            document.querySelectorAll('.cards-row').forEach(row => updateArrows(row.id));
+        });
+
+        document.querySelectorAll('.arrow').forEach(arrow => {
+            arrow.addEventListener('click', () => {
+                const rowId = arrow.getAttribute('data-row');
+                const row = document.getElementById(rowId);
+                const card = row.querySelector('.coffee-card:not(.hidden)');
+                if (!card) return;
+                const scrollAmount = card.offsetWidth + 16;
+                if (arrow.classList.contains('arrow-right')) {
+                    row.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                } else {
+                    row.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ============ FILTROS ============
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Actualizar estado activo
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                const cards = document.querySelectorAll('.coffee-card');
+
+                cards.forEach(card => {
+                    const categories = card.getAttribute('data-category').split(' ');
+                    if (filter === 'all' || categories.includes(filter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                // Reset scroll y recalcular flechas
+                document.querySelectorAll('.cards-row').forEach(row => {
+                    row.scrollLeft = 0;
+                    // Esperar un frame para que el DOM actualice el ancho
+                    requestAnimationFrame(() => updateArrows(row.id));
+                });
+            });
+        });
+    </script>
+</body>
+</html>
