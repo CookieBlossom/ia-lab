@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tim Hortons - Treat Yourself Today</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">Tim Hortons</div>
+        <nav class="nav-links">
+            <a href="#">Coffee</a>
+            <a href="#">Tea</a>
+            <a href="#">Specialty</a>
+            <a href="#" class="menu-dropdown">Menu <span class="arrow">∨</span></a>
+        </nav>
+        <div class="header-actions">
+            <div class="search-bar">
+                <span class="search-icon">⌕</span>
+                <input type="text" placeholder="Find your favourites">
+            </div>
+            <div class="cart">
+                <span class="cart-icon">🛒</span>
+                <span>Cart</span>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="quote-block">
+            <span class="quote-mark open">"</span>
+            <p class="quote-text">Got a latte problems?<br>We've got a drink for that...</p>
+            <span class="quote-mark close">"</span>
+        </div>
+        <h1 class="hero-title">Treat yourself,<br>today.</h1>
+    </section>
+
+    <!-- CAROUSEL -->
+    <section class="carousel-section">
+        <div class="carousel-container">
+            <button class="carousel-btn prev-btn" id="prevBtn">&#8249;</button>
+            
+            <div class="carousel-track" id="carouselTrack">
+                <div class="coffee-card" data-index="0">
+                    <div class="card-inner">
+                        <div class="card-bg"></div>
+                        <div class="card-content">
+                            <div class="coffee-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=200&h=260&fit=crop" alt="French Vanilla" class="coffee-img">
+                            </div>
+                            <h3 class="coffee-name">Signature<br>French Vanilla</h3>
+                            <div class="nutrition-info">
+                                <p class="calories">Calories 250</p>
+                                <div class="nutrition-details">
+                                    <span>Total Fat 8g</span>
+                                    <span>Saturated Fat 7g</span>
+                                    <span>Trans Fat 0.1g</span>
+                                    <span>Total Sugars 31g</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-details">
+                            <h3 class="detail-title">Signature<br>French Vanilla</h3>
+                            <div class="detail-row">
+                                <span class="detail-label">Size</span>
+                                <div class="size-options">
+                                    <button class="size-btn">S</button>
+                                    <button class="size-btn active">M</button>
+                                    <button class="size-btn">L</button>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Flavour</span>
+                                <select class="flavour-select">
+                                    <option>vanilla bean</option>
+                                </select>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Type</span>
+                                <div class="type-options">
+                                    <button class="type-btn active">hot</button>
+                                    <button class="type-btn">iced</button>
+                                </div>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coffee-card" data-index="1">
+                    <div class="card-inner">
+                        <div class="card-bg"></div>
+                        <div class="card-content">
+                            <div class="coffee-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=200&h=300&fit=crop" alt="Handcrafted Latte" class="coffee-img">
+                            </div>
+                            <h3 class="coffee-name">Handcrafted<br>Latte</h3>
+                            <div class="nutrition-info">
+                                <p class="calories">Calories 200</p>
+                                <div class="nutrition-details">
+                                    <span>Total Fat 6g</span>
+                                    <span>Saturated Fat 4g</span>
+                                    <span>Trans Fat 0g</span>
+                                    <span>Total Sugars 12g</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-details">
+                            <h3 class="detail-title">Handcrafted<br>Latte</h3>
+                            <div class="detail-row">
+                                <span class="detail-label">Size</span>
+                                <div class="size-options">
+                                    <button class="size-btn">S</button>
+                                    <button class="size-btn active">M</button>
+                                    <button class="size-btn">L</button>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Flavour</span>
+                                <select class="flavour-select">
+                                    <option>vanilla bean</option>
+                                </select>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Type</span>
+                                <div class="type-options">
+                                    <button class="type-btn active">hot</button>
+                                    <button class="type-btn">iced</button>
+                                </div>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coffee-card" data-index="2">
+                    <div class="card-inner">
+                        <div class="card-bg"></div>
+                        <div class="card-content">
+                            <div class="coffee-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=200&h=260&fit=crop" alt="Dark Chocolate Mocha" class="coffee-img">
+                            </div>
+                            <h3 class="coffee-name">Dark Chocolate<br>Mocha</h3>
+                            <div class="nutrition-info">
+                                <p class="calories">Calories 270</p>
+                                <div class="nutrition-details">
+                                    <span>Total Fat 11g</span>
+                                    <span>Saturated Fat 10g</span>
+                                    <span>Trans Fat 0.4g</span>
+                                    <span>Total Sugars 34g</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-details">
+                            <h3 class="detail-title">Dark Chocolate<br>Mocha</h3>
+                            <div class="detail-row">
+                                <span class="detail-label">Size</span>
+                                <div class="size-options">
+                                    <button class="size-btn">S</button>
+                                    <button class="size-btn active">M</button>
+                                    <button class="size-btn">L</button>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Flavour</span>
+                                <select class="flavour-select">
+                                    <option>dark chocolate</option>
+                                </select>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Type</span>
+                                <div class="type-options">
+                                    <button class="type-btn active">hot</button>
+                                    <button class="type-btn">iced</button>
+                                </div>
+                            </div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-btn next-btn" id="nextBtn">&#8250;</button>
+        </div>
+    </section>
+
+</div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.coffee-card');
+            const track = document.getElementById('carouselTrack');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            let currentIndex = 1;
+            let clonedCard = null;
+            let originalCard = null;
+
+            // Centrar la tarjeta en el carrusel
+            function updateCarousel() {
+                const card = cards[currentIndex];
+                if (!card) return;
+                
+                const trackWidth = track.offsetWidth;
+                const cardWidth = card.offsetWidth;
+                const cardLeft = card.offsetLeft;
+                
+                const offset = (trackWidth / 2) - (cardWidth / 2) - cardLeft;
+                track.style.transform = `translateX(${offset}px)`;
+            }
+            function expandCard(card) {
+                if (clonedCard) return;
+
+                const rect = card.getBoundingClientRect();
+                
+                clonedCard = card.cloneNode(true);
+                clonedCard.classList.add('expanded');
+                
+                clonedCard.style.cssText = '';
+                clonedCard.style.position = 'fixed';
+                clonedCard.style.top = `${rect.top}px`;
+                clonedCard.style.left = `${rect.left}px`;
+                clonedCard.style.width = `${rect.width}px`;
+                clonedCard.style.height = `${rect.height}px`;
+                clonedCard.style.zIndex = '1000';
+                clonedCard.style.margin = '0';
+                clonedCard.style.padding = '0';
+                clonedCard.style.boxSizing = 'border-box';
+                clonedCard.style.transition = 'none';
+                
+                document.body.appendChild(clonedCard);
+                
+                originalCard = card;
+                card.style.opacity = '0';
+                card.style.pointerEvents = 'none';
+                
+                void clonedCard.offsetWidth;
+                void clonedCard.offsetHeight;
+                
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        clonedCard.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                        
+                        // CÁLCULO INTELIGENTE: espacio disponible desde la tarjeta hasta el final del viewport
+                        const viewportWidth = window.innerWidth;
+                        const viewportHeight = window.innerHeight;
+                        
+                        // Espacio vertical disponible: desde la posición de la tarjeta hasta el fondo del viewport
+                        const availableHeight = viewportHeight - rect.top - 20; // 20px de margen inferior
+                        
+                        // Ancho: 90% del viewport, máximo 400px
+                        const expandedWidth = Math.min(viewportWidth * 0.9, 400);
+                        
+                        // Alto: el menor entre 85% del viewport, 600px, O el espacio disponible
+                        const expandedHeight = Math.min(
+                            viewportHeight * 0.85,  // Máximo 85% del viewport
+                            600,                     // Nunca más de 600px
+                            availableHeight          // Nunca más que el espacio disponible
+                        );
+                        
+                        // Centrar horizontalmente si hay espacio, sino alinear al left de la tarjeta
+                        const centerX = (viewportWidth - expandedWidth) / 2;
+                        const adjustedLeft = Math.max(10, Math.min(rect.left, viewportWidth - expandedWidth - 10));
+                        
+                        // Posicionar verticalmente: si la tarjeta está muy arriba, centrar; si no, mantener posición
+                        const adjustedTop = rect.top < 100 
+                            ? Math.max(10, (viewportHeight - expandedHeight) / 2) 
+                            : Math.min(rect.top, viewportHeight - expandedHeight - 10);
+                        
+                        clonedCard.style.top = `${adjustedTop}px`;
+                        clonedCard.style.left = `${adjustedLeft}px`;
+                        clonedCard.style.width = `${expandedWidth}px`;
+                        clonedCard.style.height = `${expandedHeight}px`;
+                        
+                        clonedCard.classList.add('active');
+                    });
+                });
+            }
+
+            function collapseCard() {
+                if (!clonedCard || !originalCard) return;
+                
+                const rect = originalCard.getBoundingClientRect();
+                clonedCard.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                clonedCard.style.top = `${rect.top}px`;
+                clonedCard.style.left = `${rect.left}px`;
+                clonedCard.style.width = `${rect.width}px`;
+                clonedCard.style.height = `${rect.height}px`;
+                
+                setTimeout(() => {
+                    if (clonedCard) {
+                        clonedCard.remove();
+                        clonedCard = null;
+                    }
+                    if (originalCard) {
+                        originalCard.style.opacity = '';
+                        originalCard.style.pointerEvents = '';
+                        originalCard = null;
+                    }
+                }, 600);
+            }
+
+            // Click en tarjetas
+            cards.forEach((card, index) => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.size-btn, .type-btn, .add-to-cart-btn, .flavour-select')) return;
+                    
+                    if (clonedCard && originalCard === card) {
+                        collapseCard();
+                    } else {
+                        if (clonedCard) collapseCard();
+                        setTimeout(() => expandCard(card), clonedCard ? 600 : 0);
+                    }
+                });
+            });
+
+            // Click fuera para cerrar
+            document.addEventListener('click', (e) => {
+                if (clonedCard && !clonedCard.contains(e.target)) {
+                    collapseCard();
+                }
+            });
+
+            // Flechas
+            prevBtn.addEventListener('click', () => {
+                let newIndex = currentIndex - 1;
+                if (newIndex < 0) newIndex = cards.length - 1;
+                currentIndex = newIndex;
+                updateCarousel();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                let newIndex = currentIndex + 1;
+                if (newIndex >= cards.length) newIndex = 0;
+                currentIndex = newIndex;
+                updateCarousel();
+            });
+
+            // Controles de la tarjeta expandida
+            document.addEventListener('click', (e) => {
+                if (!clonedCard) return;
+                
+                if (e.target.closest('.size-btn, .type-btn')) {
+                    e.stopPropagation();
+                    const group = e.target.closest('.size-options, .type-options');
+                    group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                }
+                
+                if (e.target.closest('.add-to-cart-btn')) {
+                    e.stopPropagation();
+                    const btn = e.target;
+                    btn.textContent = '✓ Added!';
+                    btn.style.background = '#2d8a2d';
+                    btn.style.color = '#fff';
+                    setTimeout(() => {
+                        btn.textContent = 'Add to Cart';
+                        btn.style.background = '';
+                        btn.style.color = '';
+                    }, 1500);
+                }
+            });
+
+            // Resize
+            window.addEventListener('resize', () => {
+                if (clonedCard) {
+                    collapseCard();
+                } else {
+                    updateCarousel();
+                }
+            });
+
+            // Inicializar
+            setTimeout(updateCarousel, 100);
+        });
+    </script>
+</body>
+</html>

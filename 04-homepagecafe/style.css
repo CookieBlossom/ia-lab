@@ -1,0 +1,677 @@
+/* ===== RESET & VARIABLES ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red-primary: #A01010;
+    --red-card: #7A0A0A;
+    --white: #FFFFFF;
+    --gray-light: #E8E4E0;
+    --gray-medium: #D0CCC8;
+    --gray-text: #555555;
+    --gray-dark: #333333;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', Arial, sans-serif;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.main-container {
+    background: var(--white);
+    padding: clamp(12px, 2vw, 16px);
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+.main-container::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(200, 160, 160, 0.12);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+/* ===== HEADER ===== */
+.header {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 16px);
+    padding: 8px 0 16px;
+    position: relative;
+    z-index: 10;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 900;
+    color: var(--red-primary);
+    font-style: italic;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 16px);
+    flex-shrink: 1;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--gray-dark);
+    font-size: clamp(9px, 1.5vw, 11px);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: var(--red-primary);
+}
+
+.menu-dropdown .arrow {
+    font-size: 10px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.5vw, 12px);
+    margin-left: auto;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(232, 228, 224, 0.4);
+    padding: 6px 10px;
+    border-radius: 6px;
+    min-width: 0;
+}
+
+.search-bar .search-icon {
+    font-size: 14px;
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    font-size: clamp(9px, 1.2vw, 10px);
+    letter-spacing: 0.5px;
+    color: var(--gray-dark);
+    background: transparent;
+    width: clamp(80px, 15vw, 120px);
+    min-width: 60px;
+    font-family: var(--font-sans);
+}
+
+.search-bar input::placeholder {
+    color: var(--gray-text);
+    opacity: 0.8;
+}
+
+.cart {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: clamp(10px, 1.5vw, 11px);
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--gray-dark);
+    white-space: nowrap;
+}
+
+.cart-icon {
+    font-size: 16px;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--gray-dark);
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+.hamburger:hover span:nth-child(1) { transform: translateX(4px); }
+.hamburger:hover span:nth-child(3) { transform: translateX(-4px); }
+
+/* ===== HERO ===== */
+.hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 16px 0 24px;
+    position: relative;
+    z-index: 5;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.quote-block {
+    position: relative;
+    padding: 8px 0 8px 32px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.quote-mark {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 4vw, 32px);
+    color: var(--red-primary);
+    font-weight: 900;
+    line-height: 1;
+}
+
+.quote-mark.open {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.quote-mark.close {
+    position: absolute;
+    bottom: -8px;
+    right: 16px;
+}
+
+.quote-text {
+    font-size: clamp(10px, 1.5vw, 11px);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--gray-dark);
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 900;
+    color: var(--red-primary);
+    line-height: 1.2;
+    text-align: right;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* ===== CAROUSEL ===== */
+.carousel-section {
+    position: relative;
+    padding: 40px 0;
+    z-index: 5;
+}
+
+.carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: clamp(8px, 2vw, 16px);
+    overflow-x: hidden;
+    overflow-y: visible;
+    flex: 1;
+    justify-content: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== COFFEE CARD ===== */
+.coffee-card {
+    flex: 1 1 auto;
+    max-width: 280px;
+    min-width: 160px;
+    cursor: pointer;
+    transition: opacity 0.6s ease;
+    position: relative;
+}
+
+/* FIX: card-inner como flex container para controlar alturas relativas */
+.coffee-card .card-inner {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    max-height: min(450px, 60vh);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.6s ease;
+}
+
+.coffee-card.active .card-inner,
+.coffee-card.expanded .card-inner {
+    aspect-ratio: auto;
+    max-height: none;  /* Sin límite superior */
+    min-height: 0;  /* Permitir que se encoja */
+}
+
+
+.card-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--gray-light);
+    border-radius: 12px;
+    z-index: 0;
+}
+
+.coffee-card.active .card-bg {
+    background: var(--red-card);
+    background-image: 
+        linear-gradient(135deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%);
+    background-size: 20px 20px;
+}
+
+/* ===== CARD CONTENT ===== */
+.card-content {
+    position: relative;
+    z-index: 1;
+    padding: clamp(10px, 2vw, 16px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(4px, 1vw, 6px);
+    flex: 1;
+    justify-content: space-evenly;
+}
+
+/* FIX: La imagen usa flex en lugar de height % */
+.coffee-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex: 0 0 40%; /* 40% de la altura del card-inner */
+    max-height: 180px;
+    transition: flex 0.6s ease, max-height 0.6s ease;
+    flex-shrink: 0;
+}
+
+.coffee-card.active .coffee-image-wrapper {
+    flex: 0 0 20%;  /* ← Reducido de 30% a 25% para dar más espacio a detalles */
+    min-height: 100px;
+    min-width: 30px;  /* ← Reducido de 180px a 160px */
+}
+
+.coffee-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    transition: filter 0.6s ease;
+}
+
+.coffee-card.active .coffee-img {
+    height: stretch;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.4));
+}
+
+.coffee-name {
+    font-family: var(--font-serif);
+    font-size: clamp(14px, 2.5vw, 18px);
+    font-weight: 700;
+    color: var(--gray-dark);
+    line-height: 1.3;
+    transition: color 0.6s ease, font-size 0.6s ease;
+    flex-shrink: 0;
+}
+
+.coffee-card.active .coffee-name {
+    color: var(--white);
+    font-size: clamp(18px, 3vw, 24px);
+}
+
+.nutrition-info {
+    transition: opacity 0.4s ease, max-height 0.4s ease;
+    overflow: hidden;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.coffee-card.active .nutrition-info {
+    opacity: 0;
+    max-height: 0;
+}
+
+.calories {
+    font-size: clamp(10px, 1.3vw, 11px);
+    font-weight: 600;
+    color: var(--gray-dark);
+}
+
+.nutrition-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nutrition-details span {
+    font-size: clamp(8px, 1vw, 9px);
+    color: var(--gray-text);
+}
+
+/* ===== CARD DETAILS ===== */
+.card-details {
+    position: relative;
+    z-index: 2;
+    padding: 0 clamp(10px, 1vw, 14px) clamp(10px, 2vw, 16px);
+    gap: clamp(4px, 1vw, 6px);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+    background: var(--red-card);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.coffee-card.active .card-details {
+    max-height: 40vh;  /* ← Reducido de 40vh a 35vh */
+    opacity: 1;
+    flex: 1;
+}
+
+.detail-title {
+    font-family: var(--font-serif);
+    font-size: clamp(14px, 2.5vw, 20px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.detail-label {
+    font-size: clamp(12px, 1vw, 12px);
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.size-options, .type-options {
+    display: flex;
+    gap: clamp(6px, 1vw, 6px);
+}
+
+.size-btn, .type-btn {
+    width: clamp(26px, 4vw, 30px);
+    height: clamp(26px, 4vw, 30px);
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: var(--white);
+    font-size: clamp(10px, 1.5vw, 12px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: var(--font-sans);
+}
+
+.size-btn.active, .type-btn.active {
+    background: var(--white);
+    color: var(--red-card);
+    border-color: var(--white);
+}
+
+.type-btn {
+    border-radius: 15px;
+    width: auto;
+    padding: 0 clamp(10px, 2vw, 14px);
+    font-size: clamp(10px, 1.3vw, 11px);
+}
+
+.flavour-select {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--white);
+    font-size: clamp(11px, 1.5vw, 12px);
+    padding: clamp(4px, 1vw, 6px) clamp(8px, 1.5vw, 10px);
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+}
+
+.flavour-select option {
+    background: var(--red-card);
+    color: var(--white);
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: clamp(10px, 2vw, 12px) clamp(12px, 2vw, 16px);
+    border: none;
+    border-radius: 24px;
+    background: var(--white);
+    color: var(--red-card);
+    font-size: clamp(12px, 1.8vw, 13px);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: var(--font-sans);
+}
+
+.add-to-cart-btn:hover {
+    background: var(--gray-light);
+}
+
+/* ===== CAROUSEL BUTTONS ===== */
+.carousel-btn {
+    flex-shrink: 0;
+    width: clamp(32px, 5vw, 44px);
+    height: clamp(32px, 5vw, 44px);
+    border-radius: 50%;
+    border: 2px solid var(--gray-medium);
+    background: var(--white);
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--gray-dark);
+    cursor: pointer;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.carousel-btn:hover {
+    background: var(--red-primary);
+    color: var(--white);
+    border-color: var(--red-primary);
+}
+/* ===== MEDIA QUERY: Altura pequeña (max-height: 750px) ===== */
+@media (max-height: 750px) {
+    /* Reducir altura de la imagen activa */
+    .coffee-card.active .coffee-image-wrapper {
+        flex: 0 0 18%;
+        max-height: 120px;
+        min-height: 70px;
+    }
+
+    /* Reducir altura máxima de detalles */
+    .coffee-card.active .card-details {
+        max-height: 30vh;
+    }
+
+    /* Reducir altura máxima del card-inner activo */
+    .coffee-card.active .card-inner,
+    .coffee-card.expanded .card-inner {
+        max-height: min(450px, 80vh);
+    }
+
+    /* Reducir tamaños de fuente en activo */
+    .coffee-card.active .coffee-name {
+        font-size: clamp(13px, 1.8vw, 18px);
+    }
+
+    .detail-title {
+        font-size: clamp(13px, 1.8vw, 17px);
+    }
+
+    .detail-label {
+        font-size: clamp(9px, 1vw, 11px);
+    }
+
+    /* Reducir botones */
+    .size-btn, .type-btn {
+        height: clamp(20px, 2.5vw, 24px);
+        font-size: clamp(8px, 1vw, 10px);
+    }
+
+
+    /* Reducir botón add to cart */
+    .add-to-cart-btn {
+        padding: clamp(6px, 1vw, 8px) clamp(8px, 1.2vw, 12px);
+        font-size: clamp(9px, 1.2vw, 11px);
+    }
+
+    /* Reducir padding general */
+    .card-content {
+        padding: clamp(8px, 1.5vw, 12px);
+        gap: clamp(3px, 0.8vw, 5px);
+    }
+
+    .card-details {
+        padding: 0 clamp(8px, 1.5vw, 12px) clamp(8px, 1.5vw, 12px);
+        gap: clamp(3px, 0.8vw, 5px);
+    }
+}
+
+/* ===== MEDIA QUERY: Ancho pequeño (max-width: 900px) ===== */
+@media (max-width: 900px) {
+    /* Permitir que las tarjetas se encojan libremente */
+    .coffee-card {
+        min-width: 0; /* ← CLAVE: permite encogerse sin límite */
+        flex: 1 1 30%; /* Base del 30% del contenedor */
+    }
+
+    /* Reducir min-width del card-inner para que se adapte */
+    .coffee-card .card-inner {
+        min-height: 0;
+    }
+
+    /* Ajustar texto para que no se corte */
+    .coffee-name {
+        font-size: clamp(12px, 2vw, 16px);
+        line-height: 1.2;
+    }
+
+    .coffee-card.active .coffee-name {
+        font-size: clamp(14px, 2.2vw, 18px);
+    }
+
+    /* Ajustar imagen para que no domine */
+    .coffee-image-wrapper {
+        flex: 0 0 35%;
+        max-height: 150px;
+    }
+
+    .coffee-card.active .coffee-image-wrapper {
+        flex: 0 0 22%;
+        max-height: 130px;
+    }
+
+    /* Reducir padding del contenedor principal */
+    .main-container {
+        padding: clamp(8px, 1.5vw, 12px);
+    }
+
+    /* Ajustar hero para que no ocupe tanto espacio */
+    .hero {
+        padding: 12px 0 16px;
+    }
+
+    .hero-title {
+        font-size: clamp(20px, 3.5vw, 28px);
+    }
+
+    /* Ajustar carrusel */
+    .carousel-section {
+        padding: 24px 0;
+    }
+}
+
+/* ===== MEDIA QUERY COMBINADA: Pantallas muy pequeñas (ambos ejes) ===== */
+@media (max-width: 900px) and (max-height: 750px) {
+    /* Reducciones aún más agresivas */
+    .coffee-card.active .coffee-image-wrapper {
+        flex: 0 0 15%;
+        max-height: 100px;
+        min-height: 60px;
+    }
+
+    .coffee-card.active .card-details {
+        max-height: 25vh;
+    }
+
+    .coffee-card.active .card-inner,
+    .coffee-card.expanded .card-inner {
+        max-height: min(400px, 75vh);
+    }
+
+    .coffee-card.active .coffee-name {
+        font-size: clamp(12px, 1.6vw, 16px);
+    }
+
+    .detail-title {
+        font-size: clamp(12px, 1.6vw, 15px);
+    }
+
+    .add-to-cart-btn {
+        padding: clamp(5px, 0.8vw, 7px) clamp(6px, 1vw, 10px);
+        font-size: clamp(8px, 1vw, 10px);
+    }
+}
