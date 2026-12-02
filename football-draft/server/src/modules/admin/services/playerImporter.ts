@@ -35,11 +35,11 @@ export async function importPlayersFromApi() {
 
   const targetLeagues = [
     //{ id: 39, name: 'Premier League', season: 2024 },      // READY
-     { id: 140, name: 'La Liga' },            // ⏳ Pendiente
-    // { id: 135, name: 'Serie A' },            // ⏳ Pendiente
-    // { id: 78, name: 'Bundesliga' },            // ⏳ Pendiente
-     { id: 61, name: 'Ligue 1' },               // ⏳ Pendiente
-     { id: 71, name: 'Brasileirão' },           // ⏳ Pendiente
+    // { id: 140, name: 'La Liga' },            // READY
+     { id: 135, name: 'Serie A' },            // ⏳ Pendiente
+     { id: 78, name: 'Bundesliga' },            // ⏳ Pendiente
+    // { id: 61, name: 'Ligue 1' },               // READY
+    /// { id: 71, name: 'Brasileirão' },           // READY
     //{ id: 128, name: 'Argentina Liga Profesional', season: 2025 }, // READY
     //{ id: 264, name: 'Chile Primera División', season: 2025 },     // READY
   ];
