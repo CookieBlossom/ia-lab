@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: var(--font-display);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* Foco visible */
+  *:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+  
+  /* Movimiento reducido */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  /* Contenedor */
+  .container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+  }
+  
+  /* Botones base */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+  }
+  
+  .btn-primary {
+    background-color: var(--color-roast);
+    color: var(--color-canvas);
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--color-roast-deep);
+  }
+  
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-roast);
+    border: 1px solid var(--color-roast);
+  }
+  
+  .btn-secondary:hover {
+    background-color: var(--color-roast);
+    color: var(--color-canvas);
+  }
+  
+  /* Enlace de salto */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-2);
+    padding: var(--space-2);
+    background-color: var(--color-roast);
+    color: var(--color-canvas);
+    z-index: 1000;
+  }
+  
+  .skip-link:focus {
+    top: var(--space-2);
+  }
+  /* Solo para lectores de pantalla */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  /* Scrollbar personalizado - Chrome, Safari, Edge */
+::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-roast);
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-roast-deep);
+  }
+  
+  /* Scrollbar personalizado - Firefox */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-roast) var(--color-canvas);
+  }

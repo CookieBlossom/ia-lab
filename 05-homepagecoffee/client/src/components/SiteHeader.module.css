@@ -1,0 +1,198 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-canvas);
+    border-bottom: 1px solid var(--color-foam);
+  }
+  
+  .headerInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    max-width: var(--container-width);
+    margin: 0 auto;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  
+  .logoMark {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-circle);
+    background-color: var(--color-roast);
+  }
+  
+  .nav {
+    display: none;
+  }
+  
+  .navList {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    list-style: none;
+  }
+  
+  .navLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: none;
+    padding: var(--space-1) 0;
+    transition: color 0.2s ease;
+  }
+  
+  .navLink:hover {
+    color: var(--color-roast);
+  }
+  
+  .navLink svg {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  .iconBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-circle);
+    border: 1px solid var(--color-foam);
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  
+  .iconBtn:hover {
+    border-color: var(--color-roast);
+    color: var(--color-roast);
+  }
+  
+  .cartCount {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-roast);
+    color: var(--color-canvas);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .loginBtn {
+    display: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-roast);
+    color: var(--color-canvas);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+  
+  .loginBtn:hover {
+    background-color: var(--color-roast-deep);
+  }
+  
+  .menuToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-circle);
+    border: 1px solid var(--color-foam);
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  
+  .mobileMenu {
+    display: none;
+    border-top: 1px solid var(--color-foam);
+    background-color: var(--color-canvas);
+  }
+  
+  .mobileMenuOpen {
+    display: block;
+  }
+  
+  .mobileMenuList {
+    list-style: none;
+    padding: var(--space-2) var(--space-3);
+    max-width: var(--container-width);
+    margin: 0 auto;
+  }
+  
+  .mobileMenuList li {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-foam);
+  }
+  
+  .mobileMenuList li:last-child {
+    border-bottom: none;
+  }
+  
+  .mobileMenuLink {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  
+  .mobileMenuLink:hover {
+    color: var(--color-roast);
+  }
+  
+  /* Desktop */
+  @media (min-width: 960px) {
+    .nav {
+      display: block;
+    }
+  
+    .loginBtn {
+      display: inline-flex;
+    }
+  
+    .menuToggle {
+      display: none;
+    }
+  }
+  
+  @media (min-width: 1280px) {
+    .headerInner {
+      padding: var(--space-3);
+    }
+  }

@@ -1,0 +1,35 @@
+:root {
+    /* Colores */
+    --color-canvas: #FDF9F8;
+    --color-surface: #F8F3F0;
+    --color-ink: #1A100C;
+    --color-roast: #4E2617;
+    --color-roast-deep: #261E1B;
+    --color-foam: #F4EBE6;
+    --color-muted: #5C463C;
+    
+    /* Tipografía */
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Literata', Georgia, serif;
+    
+    /* Espaciado (escala de 8px) */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 48px;
+    --space-6: 64px;
+    --space-7: 96px;
+    
+    /* Radios */
+    --radius-pill: 999px;
+    --radius-card: 24px;
+    --radius-circle: 50%;
+    
+    /* Contenedor */
+    --container-width: 1120px;
+    
+    /* Foco */
+    --focus-ring: 2px solid var(--color-roast);
+    --focus-offset: 2px;
+  }
