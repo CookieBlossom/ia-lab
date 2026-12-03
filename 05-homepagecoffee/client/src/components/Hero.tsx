@@ -22,10 +22,10 @@ export default function Hero({ onAddToCart }: HeroProps) {
             Every order is roasted and shipped the same day.
           </p>
           <div className={styles.actions}>
-            <button className="btn btn-primary" onClick={onAddToCart}>
+            <a href="#products" className="btn btn-primary">
               Explore our products
               <ArrowRight size={16} />
-            </button>
+            </a>
             <a href="#" className="btn btn-secondary">
               Log in / Sign up
             </a>
@@ -41,30 +41,11 @@ export default function Hero({ onAddToCart }: HeroProps) {
         </div>
         <div className={styles.imageWrapper}>
           <div className={styles.imagePlaceholder}>
-            {/* SVG placeholder del vaso de café */}
-            <svg
-              width="300"
-              height="300"
-              viewBox="0 0 300 300"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-label="Coffee cup with splash"
-              role="img"
-            >
-              {/* Taza */}
-              <rect x="100" y="120" width="100" height="140" rx="8" fill="#4E2617" />
-              {/* Tapa */}
-              <rect x="95" y="110" width="110" height="20" rx="4" fill="#261E1B" />
-              {/* Salpicaduras */}
-              <circle cx="80" cy="100" r="15" fill="#4E2617" opacity="0.8" />
-              <circle cx="220" cy="90" r="20" fill="#4E2617" opacity="0.6" />
-              <circle cx="240" cy="130" r="12" fill="#4E2617" opacity="0.7" />
-              <path d="M 60 120 Q 70 100 90 110" stroke="#4E2617" strokeWidth="8" fill="none" strokeLinecap="round" />
-              {/* Logo en la taza */}
-              <text x="150" y="200" textAnchor="middle" fill="#F4EBE6" fontSize="20" fontFamily="sans-serif" fontWeight="bold">
-                Coffeo
-              </text>
-            </svg>
+            <img
+              src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=600&fit=crop"
+              alt="Coffee cup with splash"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'var(--radius-card)' }}
+            />
           </div>
         </div>
       </div>

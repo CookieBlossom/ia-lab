@@ -2,11 +2,20 @@ import { useState } from 'react';
 import { ArrowRight, Heart } from 'lucide-react';
 import styles from './ProductCard.module.css';
 
+interface Badge {
+  type: 'new' | 'discount';
+  value?: string | number;
+}
+
 interface ProductCardProps {
   id: number;
   name: string;
-  type: string;
+  type?: string;          // proceso/origen (ProductGrid)
+  category?: string;      // categoría (Specials)
   price: number;
+  originalPrice?: number; // precio tachado (Specials)
+  badge?: Badge;          // etiqueta superpuesta (Specials)
+  imageShape?: 'square' | 'circle';
   image?: string;
   onAddToCart: (id: number) => void;
 }
@@ -15,7 +24,11 @@ export default function ProductCard({
   id,
   name,
   type,
+  category,
   price,
+  originalPrice,
+  badge,
+  imageShape = 'square',
   image,
   onAddToCart,
 }: ProductCardProps) {
@@ -32,33 +45,41 @@ export default function ProductCard({
 
   return (
     <article className={styles.card}>
-      <div className={styles.imageWrapper}>
+      <div className={`${styles.imageWrapper} ${styles[imageShape]}`}>
+        {badge && (
+          <span
+            className={`${styles.badge} ${badge.type === 'new' ? styles.new : ''}`}
+            aria-label={badge.type === 'new' ? 'New product' : `${badge.value}% discount`}
+          >
+            {badge.type === 'new' ? 'New' : `-${badge.value}%`}
+          </span>
+        )}
         <div className={styles.imagePlaceholder}>
           {image ? (
             <img src={image} alt={name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           ) : (
-            // Placeholder SVG del saco de café
-            <svg
-              width="120"
-              height="120"
-              viewBox="0 0 120 120"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect x="30" y="20" width="60" height="80" rx="4" fill="#4E2617" opacity="0.9" />
-              <rect x="35" y="15" width="50" height="10" rx="2" fill="#261E1B" />
-              <circle cx="60" cy="50" r="8" fill="#F4EBE6" opacity="0.3" />
-              <text x="60" y="75" textAnchor="middle" fill="#F4EBE6" fontSize="10" fontFamily="sans-serif">
-                {name.split(' ')[0]}
-              </text>
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <rect x="20" y="20" width="40" height="40" rx="4" fill="#4E2617" opacity="0.8" />
+              <rect x="25" y="15" width="30" height="8" rx="2" fill="#261E1B" />
             </svg>
           )}
         </div>
       </div>
-      <span className={styles.type}>{type}</span>
+
+      {category && <span className={styles.category}>{category}</span>}
+      {type && <span className={styles.type}>{type}</span>}
+
       <h3 className={styles.name}>{name}</h3>
-      <span className={styles.price}>${price}</span>
+
+      {originalPrice ? (
+        <div className={styles.priceRow}>
+          <span className={styles.originalPrice}>${originalPrice.toFixed(2)}</span>
+          <span className={styles.price}>${price.toFixed(2)}</span>
+        </div>
+      ) : (
+        <span className={styles.price}>${price}</span>
+      )}
+
       <div className={styles.actions}>
         <button
           className={`${styles.addToCart} ${isAdded ? styles.added : ''}`}

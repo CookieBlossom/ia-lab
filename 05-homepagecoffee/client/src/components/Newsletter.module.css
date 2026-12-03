@@ -1,163 +1,170 @@
 .section {
-    padding: var(--space-5) var(--space-3);
-    max-width: var(--container-width);
-    margin: 0 auto;
-  }
-  
+  padding: var(--space-5) var(--space-3);
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.inner {
+  background-color: #F0E4DD;
+  border-radius: var(--radius-card);
+  padding: var(--space-5) var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Imagen izquierda (latte) */
+.imageLeft {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenido central */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--color-muted);
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+/* Formulario */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 480px;
+  margin-top: var(--space-2);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 16px;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.input {
+width: 100%;
+padding: 14px 16px 14px 44px;
+border-radius: var(--radius-pill);
+border: 1px solid #C4B5A8;
+background-color: var(--color-canvas);
+font-family: var(--font-display);
+font-size: 14px;
+color: var(--color-ink);
+outline: none;
+transition: border-color 0.2s ease;
+}
+
+.message.success {
+  color: #1E7E45;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.message.success::before {
+  content: '✓';
+  font-weight: 700;
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+.input:focus {
+  border-color: var(--color-roast);
+}
+
+.input.error {
+  border-color: #c0392b;
+}
+
+.input.success {
+  border-color: #27ae60;
+}
+
+.submitBtn {
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-roast);
+  color: var(--color-canvas);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.submitBtn:hover {
+  background-color: var(--color-roast-deep);
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mensajes de estado */
+.message {
+  font-size: 13px;
+  min-height: 18px;
+  margin-top: 4px;
+}
+
+.message.error {
+  color: #c0392b;
+}
+/* Imagen derecha (granos decorativos) */
+.imageRight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Desktop */
+@media (min-width: 960px) {
   .inner {
-    background-color: var(--color-foam);
-    border-radius: var(--radius-card);
-    padding: var(--space-5) var(--space-4);
-    display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    padding: var(--space-6) var(--space-5);
     gap: var(--space-4);
-    align-items: center;
-    overflow: hidden;
-    position: relative;
   }
-  
-  /* Imagen izquierda (latte) */
-  .imageLeft {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  /* Contenido central */
-  .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--space-2);
-  }
-  
-  .title {
-    font-family: var(--font-display);
-    font-size: clamp(24px, 4vw, 32px);
-    font-weight: 700;
-    color: var(--color-ink);
-    line-height: 1.2;
-  }
-  
-  .subtitle {
-    font-size: 14px;
-    color: var(--color-muted);
-    max-width: 400px;
-    line-height: 1.5;
-  }
-  
-  /* Formulario */
+
   .form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    width: 100%;
-    max-width: 480px;
-    margin-top: var(--space-2);
+    flex-direction: row;
   }
-  
+
   .inputWrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
+    flex: 1;
   }
-  
-  .inputIcon {
-    position: absolute;
-    left: 16px;
-    color: var(--color-muted);
-    pointer-events: none;
-  }
-  
-  .input {
-    width: 100%;
-    padding: 14px 16px 14px 44px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--color-foam);
-    background-color: var(--color-canvas);
-    font-family: var(--font-display);
-    font-size: 14px;
-    color: var(--color-ink);
-    outline: none;
-    transition: border-color 0.2s ease;
-  }
-  
-  .input::placeholder {
-    color: var(--color-muted);
-  }
-  
-  .input:focus {
-    border-color: var(--color-roast);
-  }
-  
-  .input.error {
-    border-color: #c0392b;
-  }
-  
-  .input.success {
-    border-color: #27ae60;
-  }
-  
-  .submitBtn {
-    padding: 14px 24px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-roast);
-    color: var(--color-canvas);
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 500;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-    white-space: nowrap;
-  }
-  
-  .submitBtn:hover {
-    background-color: var(--color-roast-deep);
-  }
-  
-  .submitBtn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-  
-  /* Mensajes de estado */
-  .message {
-    font-size: 13px;
-    min-height: 18px;
-    margin-top: 4px;
-  }
-  
-  .message.error {
-    color: #c0392b;
-  }
-  
-  .message.success {
-    color: #27ae60;
-  }
-  
-  /* Imagen derecha (granos decorativos) */
-  .imageRight {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  /* Desktop */
-  @media (min-width: 960px) {
-    .inner {
-      grid-template-columns: 1fr 1.5fr 1fr;
-      padding: var(--space-6) var(--space-5);
-      gap: var(--space-4);
-    }
-  
-    .form {
-      flex-direction: row;
-    }
-  
-    .inputWrapper {
-      flex: 1;
-    }
-  }
+}

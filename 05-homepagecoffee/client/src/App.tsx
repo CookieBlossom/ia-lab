@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import SiteHeader from './components/SiteHeader';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
@@ -8,19 +8,43 @@ import Specials from './components/Specials';
 import QualitySplit from './components/QualitySplit';
 import Newsletter from './components/Newsletter';
 import SiteFooter from './components/SiteFooter';
+import Toast from './components/Toast';
+import type { CartItem } from './data/home';
+import { products, specialProducts } from './data/home';
 
 function App() {
-  const [cartCount, setCartCount] = useState(0);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [toastMessage, setToastMessage] = useState('');
+  const [toastVisible, setToastVisible] = useState(false);
 
-  const handleAddToCart = (_id: number) => {
-    setCartCount((c) => c + 1);
+  const showToast = useCallback((message: string) => {
+    setToastMessage(message);
+    setToastVisible(true);
+  }, []);
+
+  const handleAddToCart = (id: number) => {
+    const allProducts = [...products, ...specialProducts];
+    const product = allProducts.find((p) => p.id === id);
+    if (!product) return;
+
+    setCartItems((prev) => {
+      const existing = prev.find((item) => item.id === id);
+      if (existing) {
+        return prev.map((item) =>
+          item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+        );
+      }
+      return [...prev, { id, name: product.name, price: product.price, quantity: 1 }];
+    });
   };
 
   return (
     <div>
-      <SiteHeader cartCount={cartCount} />
+      <SiteHeader cartItems={cartItems} onToast={showToast} />
       <main id="main">
-        <Hero onAddToCart={() => handleAddToCart(0)} />
+        <Hero onAddToCart={function (): void {
+          throw new Error('Function not implemented.');
+        } } />
         <Marquee />
         <ProductGrid onAddToCart={handleAddToCart} />
         <PromoBand />
@@ -28,7 +52,12 @@ function App() {
         <QualitySplit />
         <Newsletter />
       </main>
-      <SiteFooter />
+      <SiteFooter onToast={showToast} />
+      <Toast
+        message={toastMessage}
+        visible={toastVisible}
+        onClose={() => setToastVisible(false)}
+      />
     </div>
   );
 }

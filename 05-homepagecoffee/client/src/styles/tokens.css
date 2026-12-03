@@ -10,7 +10,7 @@
     
     /* Tipografía */
     --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-    --font-body: 'Literata', Georgia, serif;
+    --font-body: system-ui, -apple-system, sans-serif;
     
     /* Espaciado (escala de 8px) */
     --space-1: 8px;

@@ -38,37 +38,21 @@ export default function Newsletter() {
       <div className={styles.inner}>
         {/* Imagen izquierda: latte art */}
         <div className={styles.imageLeft}>
-          <svg
-            width="180"
-            height="180"
-            viewBox="0 0 180 180"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-label="Latte art in a cup"
-            role="img"
-          >
-            {/* Plato */}
-            <ellipse cx="90" cy="150" rx="75" ry="15" fill="#F4EBE6" />
-            {/* Taza */}
-            <path d="M40 80 C40 130 140 130 140 80 Z" fill="#FFFFFF" />
-            {/* Café */}
-            <ellipse cx="90" cy="80" rx="50" ry="12" fill="#8B6F47" />
-            {/* Latte art (corazón) */}
-            <path d="M90 75 C85 70 75 70 75 78 C75 85 90 95 90 95 C90 95 105 85 105 78 C105 70 95 70 90 75 Z" fill="#F4EBE6" opacity="0.9" />
-            {/* Asa */}
-            <path d="M140 90 C155 90 155 110 140 110" stroke="#FFFFFF" strokeWidth="6" fill="none" strokeLinecap="round" />
-          </svg>
+          <img
+            src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=300&h=300&fit=crop"
+            alt="Latte art in a cup"
+            style={{ width: '100%', maxWidth: '200px', height: 'auto', borderRadius: 'var(--radius-circle)' }}
+          />
         </div>
 
         {/* Contenido central */}
         <div className={styles.content}>
           <h2 id="newsletter-title" className={styles.title}>
-            Join in and get %25 OFF!
+            Join in and get 25% OFF!
           </h2>
           <p className={styles.subtitle}>
-            Subscribe to our newsletter and get %25 OFF discount code.
+            Subscribe to our newsletter and get 25% OFF discount code.
           </p>
-
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
             <div className={styles.inputWrapper}>
               <Mail size={18} className={styles.inputIcon} aria-hidden="true" />
@@ -107,22 +91,12 @@ export default function Newsletter() {
 
         {/* Imagen derecha: granos decorativos */}
         <div className={styles.imageRight}>
-          <svg
-            width="180"
-            height="180"
-            viewBox="0 0 180 180"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+          <img
+            src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=200&h=200&fit=crop"
+            alt=""
             aria-hidden="true"
-          >
-            <ellipse cx="60" cy="60" rx="14" ry="9" fill="#4E2617" transform="rotate(-20 60 60)" />
-            <ellipse cx="100" cy="50" rx="12" ry="8" fill="#4E2617" transform="rotate(30 100 50)" />
-            <ellipse cx="130" cy="80" rx="14" ry="9" fill="#4E2617" transform="rotate(-10 130 80)" />
-            <ellipse cx="80" cy="100" rx="13" ry="8" fill="#4E2617" transform="rotate(45 80 100)" />
-            <ellipse cx="120" cy="120" rx="14" ry="9" fill="#4E2617" transform="rotate(-30 120 120)" />
-            <ellipse cx="50" cy="130" rx="12" ry="8" fill="#4E2617" transform="rotate(15 50 130)" />
-            <ellipse cx="140" cy="140" rx="13" ry="8" fill="#4E2617" transform="rotate(-25 140 140)" />
-          </svg>
+            style={{ width: '100%', maxWidth: '180px', height: 'auto', opacity: 0.6 }}
+          />
         </div>
       </div>
     </section>

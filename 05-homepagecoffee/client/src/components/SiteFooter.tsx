@@ -1,6 +1,10 @@
 import { footerLinks, socialLinks } from '../data/home';
 import styles from './SiteFooter.module.css';
 
+interface SiteFooterProps {
+  onToast: (message: string) => void;
+}
+
 // SVGs inline para redes sociales (lucide-react no los incluye en versiones recientes)
 const socialIcons: Record<string, React.ReactNode> = {
   twitter: (
@@ -42,7 +46,7 @@ const columnTitles: Record<string, string> = {
   information: 'Information',
 };
 
-export default function SiteFooter() {
+export default function SiteFooter({ onToast }: SiteFooterProps) {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
@@ -53,7 +57,15 @@ export default function SiteFooter() {
               <ul>
                 {links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href}>{link.label}</a>
+                    <a
+                      href="#"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onToast('Coming soon');
+                      }}
+                    >
+                      {link.label}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -66,9 +78,13 @@ export default function SiteFooter() {
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
-                  href={social.href}
+                  href="#"
                   className={styles.socialBtn}
                   aria-label={social.label}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onToast('Coming soon');
+                  }}
                 >
                   {socialIcons[social.icon]}
                 </a>
@@ -78,13 +94,11 @@ export default function SiteFooter() {
         </div>
 
         <div className={styles.bottom}>
-          <span>Copyright © 2022, Coffeo.io</span>
+          <span>Copyright © 2026, Coffeo.io</span>
           <div className={styles.bottomLinks}>
-            <a href="#">Favicon</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onToast('Coming soon'); }}>Support</a>
             <span aria-hidden="true">•</span>
-            <a href="#">Support</a>
-            <span aria-hidden="true">•</span>
-            <a href="#">Blog</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onToast('Coming soon'); }}>Blog</a>
           </div>
         </div>
       </div>

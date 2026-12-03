@@ -5,7 +5,7 @@
   }
   
   .inner {
-    background-color: var(--color-foam);
+    background-color: #F0E4DD;
     border-radius: var(--radius-card);
     padding: var(--space-5) var(--space-4);
     display: grid;

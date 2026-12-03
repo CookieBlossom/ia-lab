@@ -8,13 +8,12 @@ interface ProductGridProps {
 
 export default function ProductGrid({ onAddToCart }: ProductGridProps) {
   return (
-    <section className={styles.section} aria-labelledby="products-title">
-      <div className={styles.header}>
+    <section className={styles.section} id="products" aria-labelledby="products-title">      <div className={styles.header}>
         <h2 id="products-title" className={styles.title}>
           Explore the recent products
         </h2>
         <p className={styles.subtitle}>
-          Our delectable drink options, including classic espresso choices, house specialities, fruit smoothies and frozen treats.
+          Our delectable drink options, including classic espresso choices, house specialities, single origin coffees and seasonal blends.
         </p>
       </div>
       <div className={styles.grid}>
@@ -25,6 +24,7 @@ export default function ProductGrid({ onAddToCart }: ProductGridProps) {
             name={product.name}
             type={product.process}
             price={product.price}
+            image={product.image}
             onAddToCart={onAddToCart}
           />
         ))}
