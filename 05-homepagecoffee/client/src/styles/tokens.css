@@ -1,12 +1,15 @@
 :root {
     /* Colores */
-    --color-canvas: #FDF9F8;
+    --color-canvas: #fef1ef;
     --color-surface: #F8F3F0;
     --color-ink: #1A100C;
     --color-roast: #4E2617;
     --color-roast-deep: #261E1B;
     --color-foam: #F4EBE6;
     --color-muted: #5C463C;
+    --color-blush: #E3CDB8;
+    --color-debby: #DEBB9E; /* nuevo: tono cálido para banners */
+
     
     /* Tipografía */
     --font-display: 'Bricolage Grotesque', system-ui, sans-serif;

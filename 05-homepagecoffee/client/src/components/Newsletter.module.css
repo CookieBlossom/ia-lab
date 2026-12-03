@@ -5,7 +5,7 @@
 }
 
 .inner {
-  background-color: #F0E4DD;
+  background-color: var(--color-blush);
   border-radius: var(--radius-card);
   padding: var(--space-5) var(--space-4);
   display: grid;
@@ -72,16 +72,16 @@
 }
 
 .input {
-width: 100%;
-padding: 14px 16px 14px 44px;
-border-radius: var(--radius-pill);
-border: 1px solid #C4B5A8;
-background-color: var(--color-canvas);
-font-family: var(--font-display);
-font-size: 14px;
-color: var(--color-ink);
-outline: none;
-transition: border-color 0.2s ease;
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #B89B82;
+  background-color: var(--color-canvas);
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.2s ease;
 }
 
 .message.success {
