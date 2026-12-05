@@ -1,4 +1,6 @@
-import { useState, useMemo } from 'react'
+// src/App.tsx
+
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import { FolderPlus, Info } from 'lucide-react'
 import { Topbar } from './components/Topbar'
 import { Sidebar } from './components/Sidebar'
@@ -11,6 +13,9 @@ import { DetailDrawer } from './components/DetailDrawer'
 import {
   mockFolders,
   mockFiles,
+  mockComputers,
+  mockBackups,
+  mockTrash,
   mockUsers,
   type Folder,
   type File as DriveFile,
@@ -39,62 +44,72 @@ function App() {
   const [showNewFolderModal, setShowNewFolderModal] = useState(false)
   const [showUploadModal, setShowUploadModal] = useState(false)
 
-  // Estado del DetailDrawer
   const [selectedItem, setSelectedItem] = useState<DriveItem | null>(null)
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
+
+  const searchInputRef = useRef<HTMLInputElement>(null)
 
   const currentTitle = sectionTitles[activeSection] || 'My Drive'
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        searchInputRef.current?.focus()
+      }
+      if (e.key === 'Escape') {
+        if (isDrawerOpen) setIsDrawerOpen(false)
+        else if (isMobileSidebarOpen) setIsMobileSidebarOpen(false)
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isDrawerOpen, isMobileSidebarOpen])
 
   const filteredFolders = useMemo(() => {
     const query = searchQuery.toLowerCase()
     let result = folders
 
-    if (activeSection === 'starred') {
-      result = result.filter((f) => f.isStarred)
-    } else if (activeSection === 'shared') {
-      result = result.filter((f) => f.sharedWith.length > 0)
-    } else if (activeSection !== 'my-drive') {
-      result = []
-    }
+    if (activeSection === 'starred') result = result.filter((f) => f.isStarred)
+    else if (activeSection === 'shared') result = result.filter((f) => f.sharedWith.length > 0)
+    else if (activeSection !== 'my-drive') result = []
 
-    if (query) {
-      result = result.filter((f) => f.name.toLowerCase().includes(query))
-    }
-
+    if (query) result = result.filter((f) => f.name.toLowerCase().includes(query))
     return result
   }, [searchQuery, activeSection, folders])
 
   const filteredFiles = useMemo(() => {
     const query = searchQuery.toLowerCase()
-    let result = files
+    let result: DriveFile[] = []
 
-    if (activeSection === 'starred') {
-      result = result.filter((f) => f.isStarred)
-    } else if (activeSection === 'recents') {
-      result = [...result].sort((a, b) =>
-        a.lastModified.localeCompare(b.lastModified)
-      )
-    } else if (activeSection !== 'my-drive') {
-      result = []
-    }
+    if (activeSection === 'my-drive') result = files
+    else if (activeSection === 'shared') result = files.filter((f) => f.owner.id !== mockUsers[0].id)
+    else if (activeSection === 'recents') result = [...files].sort((a, b) => b.modifiedAt - a.modifiedAt)
+    else if (activeSection === 'starred') result = files.filter((f) => f.isStarred)
+    else if (activeSection === 'computers') result = mockComputers
+    else if (activeSection === 'backups') result = mockBackups
+    else if (activeSection === 'trash') result = mockTrash
 
-    if (query) {
-      result = result.filter((f) => f.name.toLowerCase().includes(query))
-    }
-
+    if (query) result = result.filter((f) => f.name.toLowerCase().includes(query))
     return result
   }, [searchQuery, activeSection, files])
 
   const recentFile = filteredFiles.length > 0 ? filteredFiles[0] : null
 
-  const showToastMessage = (message: string) => {
+  const showToastMessage = useCallback((message: string) => {
     setToastMessage(message)
     setShowToast(true)
-  }
+  }, [])
 
-  const handleCopyLink = () => {
+  const handleCopyLink = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText('https://clouddrive.app/shared/abc123')
+    } catch {
+      // fallback silencioso
+    }
     showToastMessage('Link copied to clipboard')
-  }
+  }, [showToastMessage])
 
   const handleCreateFolder = (name: string) => {
     const newFolder: Folder = {
@@ -103,6 +118,7 @@ function App() {
       type: 'folder',
       sharedWith: [mockUsers[0]],
       lastModified: 'Just now',
+      modifiedAt: Date.now(),
     }
     setFolders((prev) => [newFolder, ...prev])
     showToastMessage(`Folder "${name}" created`)
@@ -130,102 +146,138 @@ function App() {
       format: formatFromName(f.name),
       owner: mockUsers[0],
       lastModified: 'Just now',
+      modifiedAt: Date.now(),
       size: formatSize(f.size),
+      sizeBytes: f.size,
     }))
 
     setFiles((prev) => [...newFiles, ...prev])
     showToastMessage(`${uploadedFiles.length} file(s) uploaded`)
   }
 
-  // Abrir/cerrar drawer
   const toggleDrawer = () => {
     if (!selectedItem) {
-      // Si no hay selección, abrir con el primer archivo disponible
       const firstItem = filteredFiles[0] || filteredFolders[0]
-      if (firstItem) {
-        setSelectedItem(firstItem)
-      }
+      if (firstItem) setSelectedItem(firstItem)
     }
     setIsDrawerOpen((prev) => !prev)
   }
 
-  // Seleccionar item desde la tabla
   const handleSelectItem = (item: DriveItem) => {
     setSelectedItem(item)
-    if (!isDrawerOpen) {
-      setIsDrawerOpen(true)
-    }
+    if (!isDrawerOpen) setIsDrawerOpen(true)
+  }
+
+  const handleSectionChange = (section: string) => {
+    setActiveSection(section)
+    setIsMobileSidebarOpen(false)
   }
 
   const showQuickAccess = activeSection === 'my-drive' || searchQuery
 
   return (
-    <div className="w-full h-full bg-bg-app">
-      <div className="flex h-full">
-        <Sidebar
-          activeSection={activeSection}
-          onSectionChange={setActiveSection}
-          onUploadClick={() => setShowUploadModal(true)}
-        />
+    <div className="w-full h-full bg-bg-app flex flex-col">
+      <Topbar
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchInputRef={searchInputRef}
+        onMenuClick={() => setIsMobileSidebarOpen(true)}
+        onNotificationClick={() => showToastMessage('No new notifications')}
+        onHelpClick={() => showToastMessage('Help center coming soon')}
+        onSettingsClick={() => showToastMessage('Settings coming soon')}
+        onProfileClick={() => showToastMessage('Profile coming soon')}
+      />
 
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <Topbar searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+      <div className="flex flex-1 overflow-hidden relative">
+        {isMobileSidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/40 z-30 lg:hidden animate-fade-in"
+            onClick={() => setIsMobileSidebarOpen(false)}
+          />
+        )}
 
-          <main className="flex-1 overflow-y-auto p-6">
-            <div className="max-w-7xl mx-auto">
-              {/* Cabecera de vista */}
-              <div className="flex items-center justify-between mb-6">
-                <h1 className="text-2xl font-bold text-text-brand">
-                  {currentTitle}
-                </h1>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setShowNewFolderModal(true)}
-                    className="w-9 h-9 bg-text-brand hover:bg-text-brand/90 text-white rounded-lg flex items-center justify-center transition-all hover:scale-105"
-                    aria-label="Nueva carpeta"
-                    title="New folder"
-                  >
-                    <FolderPlus size={18} />
-                  </button>
-                  <button
-                    onClick={toggleDrawer}
-                    className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all ${
-                      isDrawerOpen
-                        ? 'bg-text-brand text-white'
-                        : 'bg-bg-surface-subtle text-text-secondary hover:text-text-brand'
-                    }`}
-                    aria-label="Panel de detalles"
-                    title="Details"
-                  >
-                    <Info size={18} />
-                  </button>
-                </div>
-              </div>
-
-              {showQuickAccess && (
-                <QuickAccess
-                  folders={filteredFolders}
-                  recentFile={recentFile}
-                  searchQuery={searchQuery}
-                />
-              )}
-
-              <AllFiles
-                files={filteredFiles}
-                searchQuery={searchQuery}
-                onCopyLink={handleCopyLink}
-                onSelectItem={handleSelectItem}
-                selectedItemId={selectedItem?.type === 'file' ? selectedItem.id : null}
-              />
-            </div>
-          </main>
+        <div
+          className={`
+            fixed lg:relative inset-y-0 left-0 z-40 lg:z-auto
+            transition-transform duration-300 ease-out
+            ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+          `}
+        >
+          <Sidebar
+            activeSection={activeSection}
+            onSectionChange={handleSectionChange}
+            onUploadClick={() => {
+              setShowUploadModal(true)
+              setIsMobileSidebarOpen(false)
+            }}
+            onUpgradeClick={() => showToastMessage('Upgrade plans coming soon')}
+          />
         </div>
 
-        {/* DetailDrawer */}
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-center justify-between mb-6">
+              <h1 className="text-2xl font-bold text-text-brand">{currentTitle}</h1>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setShowNewFolderModal(true)}
+                  className="w-9 h-9 bg-text-brand hover:bg-text-brand/90 text-white rounded-lg flex items-center justify-center transition-all hover:scale-105"
+                  aria-label="New folder"
+                  title="New folder"
+                >
+                  <FolderPlus size={18} />
+                </button>
+                <button
+                  onClick={toggleDrawer}
+                  className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all ${
+                    isDrawerOpen
+                      ? 'bg-text-brand text-white'
+                      : 'bg-bg-surface-subtle text-text-secondary hover:text-text-brand'
+                  }`}
+                  aria-label="Toggle details panel"
+                  title="Details"
+                >
+                  <Info size={18} />
+                </button>
+              </div>
+            </div>
+
+            {showQuickAccess && (
+              <QuickAccess
+                folders={filteredFolders}
+                recentFile={recentFile}
+                searchQuery={searchQuery}
+                onSelectFolder={(folder) => handleSelectItem(folder)}
+                onSelectFile={(file) => handleSelectItem(file)}
+              />
+            )}
+
+            <AllFiles
+              files={filteredFiles}
+              searchQuery={searchQuery}
+              onCopyLink={handleCopyLink}
+              onSelectItem={handleSelectItem}
+              selectedItemId={selectedItem?.type === 'file' ? selectedItem.id : null}
+              onDelete={(id) => {
+                setFiles((prev) => prev.filter((f) => f.id !== id))
+                showToastMessage('Moved to Trash')
+              }}
+              onStar={(id) => {
+                setFiles((prev) =>
+                  prev.map((f) => (f.id === id ? { ...f, isStarred: !f.isStarred } : f))
+                )
+                showToastMessage('Star updated')
+              }}
+            />
+          </div>
+        </main>
+
         <DetailDrawer
           isOpen={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
           item={selectedItem}
+          onCopyLink={handleCopyLink}
+          onAction={(action: string) => showToastMessage(`Action: ${action}`)}
         />
       </div>
 

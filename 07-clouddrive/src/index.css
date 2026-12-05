@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @theme {
   --color-bg-app: #FFFFFF;
   --color-bg-sidebar: #1A5FD0;
@@ -18,147 +19,90 @@
   --radius-sidebar: 36px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #FFFFFF;
+    color: #1E293B;
+  }
+
+  #root {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: rgba(26, 95, 208, 0.15);
+    color: #1E293B;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1A5FD0;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
-html,
-body {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: #FFFFFF;
-  color: #1E293B;
-}
-
-#root {
-  width: 100%;
-  height: 100dvh;
-  overflow: hidden;
-}
-
-/* Scrollbar personalizada */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
   border-radius: 9999px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
-
-/* Firefox */
 * {
   scrollbar-width: thin;
   scrollbar-color: #CBD5E1 transparent;
 }
 
-/* Selection */
-::selection {
-  background: rgba(26, 95, 208, 0.15);
-  color: #1E293B;
-}
-
-/* Animaciones utilitarias */
+/* Animaciones */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
 }
-
 @keyframes toastIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
 @keyframes toastOut {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(16px) scale(0.95);
-  }
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(16px) scale(0.95); }
 }
 
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.8);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(2);
-    opacity: 0;
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.3s ease-out both;
-}
-
-.animate-slide-in-right {
-  animation: slideInRight 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.animate-toast-in {
-  animation: toastIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.animate-toast-out {
-  animation: toastOut 0.2s ease-in both;
-}
-
-/* Focus visible para accesibilidad */
-:focus-visible {
-  outline: 2px solid #1A5FD0;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Quitar outline en click con mouse */
-:focus:not(:focus-visible) {
-  outline: none;
-}
+.animate-fade-in-up { animation: fadeInUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-fade-in { animation: fadeIn 0.3s ease-out both; }
+.animate-scale-in { animation: scaleIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-toast-in { animation: toastIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-toast-out { animation: toastOut 0.2s ease-in both; }

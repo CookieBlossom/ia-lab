@@ -10,6 +10,8 @@ interface AllFilesProps {
   onCopyLink: () => void
   onSelectItem: (item: DriveItem) => void
   selectedItemId: string | null
+  onDelete: (id: string) => void
+  onStar: (id: string) => void
 }
 
 export function AllFiles({
@@ -18,6 +20,8 @@ export function AllFiles({
   onCopyLink,
   onSelectItem,
   selectedItemId,
+  onDelete,
+  onStar,
 }: AllFilesProps) {
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list')
 
@@ -25,7 +29,10 @@ export function AllFiles({
     <section>
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#334155]">
-          All Files {searchQuery && <span className="text-text-secondary font-medium">({files.length})</span>}
+          All Files{' '}
+          {searchQuery && (
+            <span className="text-text-secondary font-medium">({files.length})</span>
+          )}
         </h2>
 
         <div className="flex items-center gap-1 bg-bg-surface-subtle rounded-lg p-1">
@@ -36,7 +43,7 @@ export function AllFiles({
                 ? 'bg-white text-text-brand shadow-sm'
                 : 'text-text-secondary hover:text-text-primary'
             }`}
-            aria-label="Vista lista"
+            aria-label="List view"
           >
             <List size={16} />
           </button>
@@ -47,7 +54,7 @@ export function AllFiles({
                 ? 'bg-white text-text-brand shadow-sm'
                 : 'text-text-secondary hover:text-text-primary'
             }`}
-            aria-label="Vista cuadrícula"
+            aria-label="Grid view"
           >
             <LayoutGrid size={16} />
           </button>
@@ -60,7 +67,7 @@ export function AllFiles({
             title={searchQuery ? 'No results found' : 'No files yet'}
             description={
               searchQuery
-                ? 'Try adjusting your search to find what you\'re looking for'
+                ? "Try adjusting your search to find what you're looking for"
                 : 'Upload files to see them here'
             }
             icon={searchQuery ? 'search' : 'files'}
@@ -72,9 +79,15 @@ export function AllFiles({
           onCopyLink={onCopyLink}
           onSelectItem={onSelectItem}
           selectedItemId={selectedItemId}
+          onDelete={onDelete}
+          onStar={onStar}
         />
       ) : (
-        <FileGrid files={files} />
+        <FileGrid
+          files={files}
+          onSelectItem={onSelectItem}
+          onCopyLink={onCopyLink}
+        />
       )}
     </section>
   )

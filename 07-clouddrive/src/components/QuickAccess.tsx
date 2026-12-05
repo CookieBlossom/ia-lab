@@ -6,9 +6,17 @@ interface QuickAccessProps {
   folders: Folder[]
   recentFile: File | null
   searchQuery: string
+  onSelectFolder: (folder: Folder) => void
+  onSelectFile: (file: File) => void
 }
 
-export function QuickAccess({ folders, recentFile, searchQuery }: QuickAccessProps) {
+export function QuickAccess({
+  folders,
+  recentFile,
+  searchQuery,
+  onSelectFolder,
+  onSelectFile,
+}: QuickAccessProps) {
   if (folders.length === 0 && !recentFile) {
     if (searchQuery) {
       return (
@@ -38,36 +46,41 @@ export function QuickAccess({ folders, recentFile, searchQuery }: QuickAccessPro
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {featuredFolder && (
-          <FolderCard
-            name={featuredFolder.name}
-            sharedWith={featuredFolder.sharedWith}
-            lastModified={featuredFolder.lastModified}
-            variant="primary"
-            isStarred={featuredFolder.isStarred}
-            index={0}
-          />
+          <div onClick={() => onSelectFolder(featuredFolder)} className="cursor-pointer">
+            <FolderCard
+              name={featuredFolder.name}
+              sharedWith={featuredFolder.sharedWith}
+              lastModified={featuredFolder.lastModified}
+              variant="primary"
+              isStarred={featuredFolder.isStarred}
+              index={0}
+            />
+          </div>
         )}
 
         {otherFolders.map((folder, i) => (
-          <FolderCard
-            key={folder.id}
-            name={folder.name}
-            sharedWith={folder.sharedWith}
-            lastModified={folder.lastModified}
-            isStarred={folder.isStarred}
-            index={i + 1}
-          />
+          <div key={folder.id} onClick={() => onSelectFolder(folder)} className="cursor-pointer">
+            <FolderCard
+              name={folder.name}
+              sharedWith={folder.sharedWith}
+              lastModified={folder.lastModified}
+              isStarred={folder.isStarred}
+              index={i + 1}
+            />
+          </div>
         ))}
 
         {recentFile && (
-          <RecentFileCard
-            name={recentFile.name}
-            format={recentFile.format}
-            lastModified={recentFile.lastModified}
-            ownerAvatar={recentFile.owner.avatar}
-            ownerColor={recentFile.owner.color}
-            index={folders.length}
-          />
+          <div onClick={() => onSelectFile(recentFile)} className="cursor-pointer">
+            <RecentFileCard
+              name={recentFile.name}
+              format={recentFile.format}
+              lastModified={recentFile.lastModified}
+              ownerAvatar={recentFile.owner.avatar}
+              ownerColor={recentFile.owner.color}
+              index={folders.length}
+            />
+          </div>
         )}
       </div>
     </section>

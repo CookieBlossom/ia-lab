@@ -1,54 +1,50 @@
-// src/components/DetailDrawer.tsx
-
 import { X, Download, Share2, Star, Trash2, Link2, Clock, HardDrive, User, Users } from 'lucide-react'
 import { FileIcon } from './FileIcon'
-import { AvatarStack } from './AvatarStack'
 import type { Folder, File } from '../data/mockData'
 
 interface DetailDrawerProps {
   isOpen: boolean
   onClose: () => void
   item: Folder | File | null
+  onCopyLink: () => void
+  onAction: (action: string) => void
 }
 
 function isFolder(item: Folder | File): item is Folder {
   return item.type === 'folder'
 }
 
-export function DetailDrawer({ isOpen, onClose, item }: DetailDrawerProps) {
+export function DetailDrawer({ isOpen, onClose, item, onCopyLink, onAction }: DetailDrawerProps) {
   return (
     <>
-      {/* Backdrop para móvil */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/30 z-40 lg:hidden animate-fade-in"
           onClick={onClose}
         />
       )}
 
-      {/* Panel */}
       <aside
+        aria-hidden={!isOpen}
+        inert={!isOpen}
         className={`fixed lg:relative right-0 top-0 h-full w-[360px] bg-white border-l border-border-subtle z-50 lg:z-auto flex flex-col transition-transform duration-300 ease-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-full lg:w-0 lg:border-0'
-        } overflow-hidden`}
+        } overflow-hidden shrink-0`}
       >
         {item && (
           <>
-            {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-border-subtle shrink-0">
               <h2 className="text-sm font-semibold text-text-primary">Details</h2>
               <button
                 onClick={onClose}
                 className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-bg-surface-subtle rounded-lg transition-colors"
-                aria-label="Cerrar panel"
+                aria-label="Close panel"
               >
                 <X size={18} />
               </button>
             </div>
 
-            {/* Contenido scrolleable */}
             <div className="flex-1 overflow-y-auto">
-              {/* Preview grande */}
               <div className="px-5 py-8 flex flex-col items-center bg-bg-surface-subtle/50 border-b border-border-subtle">
                 {isFolder(item) ? (
                   <div className="w-20 h-20 rounded-2xl bg-text-brand flex items-center justify-center mb-4 shadow-lg shadow-text-brand/20">
@@ -67,17 +63,15 @@ export function DetailDrawer({ isOpen, onClose, item }: DetailDrawerProps) {
                 </div>
               </div>
 
-              {/* Acciones rápidas */}
               <div className="px-5 py-4 border-b border-border-subtle">
                 <div className="grid grid-cols-4 gap-2">
-                  <ActionButton icon={Download} label="Download" />
-                  <ActionButton icon={Share2} label="Share" />
-                  <ActionButton icon={Star} label="Star" />
-                  <ActionButton icon={Trash2} label="Trash" danger />
+                  <ActionButton icon={Download} label="Download" onClick={() => onAction('download')} />
+                  <ActionButton icon={Share2} label="Share" onClick={() => onAction('share')} />
+                  <ActionButton icon={Star} label="Star" onClick={() => onAction('star')} />
+                  <ActionButton icon={Trash2} label="Trash" danger onClick={() => onAction('trash')} />
                 </div>
               </div>
 
-              {/* Información del archivo */}
               <div className="px-5 py-4 border-b border-border-subtle">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary mb-3">
                   File Information
@@ -85,18 +79,11 @@ export function DetailDrawer({ isOpen, onClose, item }: DetailDrawerProps) {
                 <div className="space-y-3">
                   <InfoRow icon={User} label="Owner" value={isFolder(item) ? 'You' : item.owner.name} />
                   <InfoRow icon={Clock} label="Last modified" value={item.lastModified} />
-                  {!isFolder(item) && (
-                    <InfoRow icon={HardDrive} label="Size" value={item.size} />
-                  )}
-                  <InfoRow
-                    icon={Link2}
-                    label="Location"
-                    value="My Drive"
-                  />
+                  {!isFolder(item) && <InfoRow icon={HardDrive} label="Size" value={item.size} />}
+                  <InfoRow icon={Link2} label="Location" value="My Drive" />
                 </div>
               </div>
 
-              {/* Compartido con */}
               <div className="px-5 py-4 border-b border-border-subtle">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary mb-3">
                   Shared with
@@ -129,48 +116,33 @@ export function DetailDrawer({ isOpen, onClose, item }: DetailDrawerProps) {
                       {item.owner.avatar}
                     </div>
                     <div className="flex-1">
-                      <div className="text-sm font-medium text-text-primary">
-                        {item.owner.name}
-                      </div>
+                      <div className="text-sm font-medium text-text-primary">{item.owner.name}</div>
                       <div className="text-xs text-text-secondary">Owner</div>
                     </div>
                   </div>
                 )}
               </div>
 
-              {/* Actividad reciente */}
               <div className="px-5 py-4">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary mb-3">
                   Recent Activity
                 </div>
                 <div className="space-y-3">
-                  <ActivityItem
-                    text="You opened this file"
-                    time="2 hours ago"
-                  />
-                  <ActivityItem
-                    text="Shared with team"
-                    time="1 day ago"
-                  />
-                  <ActivityItem
-                    text="File uploaded"
-                    time="3 days ago"
-                  />
+                  <ActivityItem text="You opened this file" time="2 hours ago" />
+                  <ActivityItem text="Shared with team" time="1 day ago" />
+                  <ActivityItem text="File uploaded" time="3 days ago" />
                 </div>
               </div>
             </div>
           </>
         )}
 
-        {/* Estado vacío */}
         {!item && (
           <div className="flex-1 flex flex-col items-center justify-center px-6 text-center">
             <div className="w-14 h-14 rounded-full bg-bg-surface-subtle flex items-center justify-center mb-4">
               <Users size={24} className="text-text-secondary" />
             </div>
-            <div className="text-sm font-semibold text-text-primary mb-1">
-              No item selected
-            </div>
+            <div className="text-sm font-semibold text-text-primary mb-1">No item selected</div>
             <div className="text-xs text-text-secondary">
               Select a file or folder to see its details
             </div>
@@ -185,13 +157,16 @@ function ActionButton({
   icon: Icon,
   label,
   danger = false,
+  onClick,
 }: {
   icon: React.ElementType
   label: string
   danger?: boolean
+  onClick: () => void
 }) {
   return (
     <button
+      onClick={onClick}
       className={`flex flex-col items-center gap-1 py-2 rounded-lg transition-colors ${
         danger
           ? 'text-red-500 hover:bg-red-50'

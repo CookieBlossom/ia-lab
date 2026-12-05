@@ -27,13 +27,7 @@ const navItems: NavItem[] = [
   { id: 'trash', label: 'Trash', icon: Trash2, separator: true },
 ]
 
-interface StorageMeterProps {
-  label: string
-  used: number
-  total: number
-}
-
-function StorageMeter({ label, used, total }: StorageMeterProps) {
+function StorageMeter({ label, used, total }: { label: string; used: number; total: number }) {
   const [width, setWidth] = useState(0)
   const percentage = (used / total) * 100
 
@@ -42,9 +36,7 @@ function StorageMeter({ label, used, total }: StorageMeterProps) {
     return () => clearTimeout(timer)
   }, [percentage])
 
-  const formatGB = (gb: number) => {
-    return gb >= 1 ? `${gb.toFixed(2)} GB` : `${(gb * 1024).toFixed(0)} MB`
-  }
+  const formatGB = (gb: number) => (gb >= 1 ? `${gb.toFixed(2)} GB` : `${(gb * 1024).toFixed(0)} MB`)
 
   return (
     <div className="mb-4">
@@ -68,11 +60,12 @@ interface SidebarProps {
   activeSection: string
   onSectionChange: (section: string) => void
   onUploadClick: () => void
+  onUpgradeClick: () => void
 }
 
-export function Sidebar({ activeSection, onSectionChange, onUploadClick }: SidebarProps) {
+export function Sidebar({ activeSection, onSectionChange, onUploadClick, onUpgradeClick }: SidebarProps) {
   return (
-    <aside className="w-64 bg-bg-sidebar rounded-tr-sidebar flex flex-col p-6 text-white shrink-0">
+    <aside className="w-64 h-full bg-bg-sidebar rounded-tr-[36px] flex flex-col p-6 text-white shrink-0">
       <button
         onClick={onUploadClick}
         className="w-full h-11 bg-white text-text-brand rounded-full font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:shadow-md hover:scale-[1.02] transition-all mb-8"
@@ -80,6 +73,7 @@ export function Sidebar({ activeSection, onSectionChange, onUploadClick }: Sideb
         <Upload size={16} />
         Upload New Files
       </button>
+
       <nav className="flex-1 flex flex-col gap-1">
         {navItems.map((item) => {
           const Icon = item.icon
@@ -94,26 +88,28 @@ export function Sidebar({ activeSection, onSectionChange, onUploadClick }: Sideb
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-white text-text-brand shadow-md shadow-black/10'
-                    : 'text-white/85 hover:bg-white/10 hover:text-white hover:translate-x-0.5'
+                    : 'text-white/85 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <Icon size={18} strokeWidth={isActive ? 2.25 : 1.75} />
                 <span>{item.label}</span>
-                {isActive && (
-                  <span className="ml-auto w-1.5 h-1.5 rounded-full bg-text-brand" />
-                )}
+                {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-text-brand" />}
               </button>
             </div>
           )
         })}
       </nav>
+
       <div className="mt-6 pt-6 border-t border-white/20">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-4">
           Storage Details
         </div>
         <StorageMeter label="Storage" used={60.7} total={1000} />
         <StorageMeter label="Photos" used={10.7} total={1000} />
-        <button className="text-white text-xs font-medium hover:underline mt-2 flex items-center gap-1">
+        <button
+          onClick={onUpgradeClick}
+          className="text-white text-xs font-medium hover:underline mt-2 flex items-center gap-1"
+        >
           Upgrade Storage ↗
         </button>
       </div>

@@ -2,17 +2,27 @@ import { useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { FileRow } from './FileRow'
 import type { File, DriveItem } from '../data/mockData'
+
 interface FileTableProps {
   files: File[]
   onCopyLink: () => void
   onSelectItem: (item: DriveItem) => void
   selectedItemId: string | null
+  onDelete: (id: string) => void
+  onStar: (id: string) => void
 }
 
-type SortField = 'name' | 'lastModified' | 'size'
+type SortField = 'name' | 'modifiedAt' | 'sizeBytes'
 type SortDirection = 'asc' | 'desc'
 
-export function FileTable({ files, onCopyLink, onSelectItem, selectedItemId }: FileTableProps) {
+export function FileTable({
+  files,
+  onCopyLink,
+  onSelectItem,
+  selectedItemId,
+  onDelete,
+  onStar,
+}: FileTableProps) {
   const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set())
   const [sortField, setSortField] = useState<SortField>('name')
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc')
@@ -33,8 +43,12 @@ export function FileTable({ files, onCopyLink, onSelectItem, selectedItemId }: F
     setCheckedIds(next)
   }
 
-  const handleRowClick = (file: File) => {
-    onSelectItem(file)
+  const handleSelectAll = () => {
+    if (checkedIds.size === files.length) {
+      setCheckedIds(new Set())
+    } else {
+      setCheckedIds(new Set(files.map((f) => f.id)))
+    }
   }
 
   const sortedFiles = [...files].sort((a, b) => {
@@ -42,14 +56,13 @@ export function FileTable({ files, onCopyLink, onSelectItem, selectedItemId }: F
 
     if (sortField === 'name') {
       return a.name.localeCompare(b.name) * modifier
-    } else if (sortField === 'lastModified') {
-      return a.lastModified.localeCompare(b.lastModified) * modifier
-    } else if (sortField === 'size') {
-      const sizeA = parseFloat(a.size)
-      const sizeB = parseFloat(b.size)
-      return (sizeA - sizeB) * modifier
     }
-
+    if (sortField === 'modifiedAt') {
+      return (a.modifiedAt - b.modifiedAt) * modifier
+    }
+    if (sortField === 'sizeBytes') {
+      return (a.sizeBytes - b.sizeBytes) * modifier
+    }
     return 0
   })
 
@@ -62,15 +75,29 @@ export function FileTable({ files, onCopyLink, onSelectItem, selectedItemId }: F
     )
   }
 
+  const allChecked = files.length > 0 && checkedIds.size === files.length
+  const someChecked = checkedIds.size > 0 && checkedIds.size < files.length
+
   return (
     <div className="bg-white rounded-xl border border-border-subtle overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead className="bg-bg-surface-subtle/50">
             <tr>
-              <th className="w-12 px-4 py-3"></th>
+              <th className="w-12 px-4 py-3">
+                <input
+                  type="checkbox"
+                  checked={allChecked}
+                  ref={(el) => {
+                    if (el) el.indeterminate = someChecked
+                  }}
+                  onChange={handleSelectAll}
+                  className="w-4 h-4 rounded border-2 border-border-subtle text-text-brand focus:ring-text-brand/20 cursor-pointer"
+                  aria-label="Select all files"
+                />
+              </th>
               <th
-                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary cursor-pointer hover:text-text-primary"
+                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary cursor-pointer hover:text-text-primary select-none"
                 onClick={() => handleSort('name')}
               >
                 Name <SortIcon field="name" />
@@ -79,16 +106,16 @@ export function FileTable({ files, onCopyLink, onSelectItem, selectedItemId }: F
                 Owners
               </th>
               <th
-                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary cursor-pointer hover:text-text-primary"
-                onClick={() => handleSort('lastModified')}
+                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary cursor-pointer hover:text-text-primary select-none"
+                onClick={() => handleSort('modifiedAt')}
               >
-                Last Modified <SortIcon field="lastModified" />
+                Last Modified <SortIcon field="modifiedAt" />
               </th>
               <th
-                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary cursor-pointer hover:text-text-primary"
-                onClick={() => handleSort('size')}
+                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary cursor-pointer hover:text-text-primary select-none"
+                onClick={() => handleSort('sizeBytes')}
               >
-                File Size <SortIcon field="size" />
+                File Size <SortIcon field="sizeBytes" />
               </th>
               <th className="w-24 px-4 py-3"></th>
             </tr>
@@ -101,8 +128,10 @@ export function FileTable({ files, onCopyLink, onSelectItem, selectedItemId }: F
                 isChecked={checkedIds.has(file.id)}
                 isSelected={selectedItemId === file.id}
                 onCheck={() => handleCheck(file.id)}
-                onSelect={() => handleRowClick(file)}
+                onSelect={() => onSelectItem(file)}
                 onCopyLink={onCopyLink}
+                onDelete={() => onDelete(file.id)}
+                onStar={() => onStar(file.id)}
               />
             ))}
           </tbody>

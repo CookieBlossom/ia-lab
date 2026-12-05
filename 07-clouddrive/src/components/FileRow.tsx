@@ -4,7 +4,6 @@ import { FileIcon } from './FileIcon'
 import { AvatarStack } from './AvatarStack'
 import { DropdownMenu } from './DropdownMenu'
 import type { File } from '../data/mockData'
-
 interface FileRowProps {
   file: File
   isChecked: boolean
@@ -12,6 +11,8 @@ interface FileRowProps {
   onCheck: () => void
   onSelect: () => void
   onCopyLink: () => void
+  onDelete: () => void
+  onStar: () => void
 }
 
 export function FileRow({
@@ -21,6 +22,8 @@ export function FileRow({
   onCheck,
   onSelect,
   onCopyLink,
+  onDelete,
+  onStar,
 }: FileRowProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -35,7 +38,6 @@ export function FileRow({
       }`}
       onClick={onSelect}
     >
-      {/* Checkbox */}
       <td className="w-12 px-4 py-3">
         <input
           type="checkbox"
@@ -46,10 +48,10 @@ export function FileRow({
           }}
           onClick={(e) => e.stopPropagation()}
           className="w-4 h-4 rounded border-2 border-border-subtle text-text-brand focus:ring-text-brand/20 focus:ring-offset-0 cursor-pointer transition-colors"
+          aria-label={`Select ${file.name}`}
         />
       </td>
 
-      {/* Nombre con icono */}
       <td className="px-4 py-3">
         <div className="flex items-center gap-3">
           <div className="transition-transform group-hover:scale-105">
@@ -61,24 +63,20 @@ export function FileRow({
         </div>
       </td>
 
-      {/* Owners */}
       <td className="px-4 py-3">
         <AvatarStack users={[file.owner]} size="sm" />
       </td>
 
-      {/* Last Modified */}
       <td className="px-4 py-3">
         <span className="text-sm text-text-secondary">{file.lastModified}</span>
       </td>
 
-      {/* File Size */}
       <td className="px-4 py-3">
         <span className="text-sm text-text-secondary">{file.size}</span>
       </td>
 
-      {/* Actions */}
       <td className="px-4 py-3">
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+        <div className="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150">
           <button
             onClick={(e) => {
               e.stopPropagation()
@@ -86,7 +84,7 @@ export function FileRow({
             }}
             className="p-1.5 text-text-secondary hover:text-text-brand hover:bg-white rounded-md transition-colors"
             title="Copy link"
-            aria-label="Copiar enlace"
+            aria-label="Copy link"
           >
             <Link2 size={16} />
           </button>
@@ -98,16 +96,31 @@ export function FileRow({
                 setIsMenuOpen(!isMenuOpen)
               }}
               className="p-1.5 text-text-secondary hover:text-text-brand hover:bg-white rounded-md transition-colors"
-              aria-label="Más opciones"
+              aria-label="More options"
             >
               <MoreVertical size={16} />
             </button>
 
-            <DropdownMenu
-              isOpen={isMenuOpen}
-              onClose={() => setIsMenuOpen(false)}
-              onAction={(action) => console.log('Action:', action, 'File:', file.id)}
-            />
+            {isMenuOpen && (
+              <DropdownMenu
+                onClose={() => setIsMenuOpen(false)}
+                onCopyLink={(e: { stopPropagation: () => void }) => {
+                  e?.stopPropagation()
+                  onCopyLink()
+                  setIsMenuOpen(false)
+                }}
+                onDelete={(e: { stopPropagation: () => void }) => {
+                  e?.stopPropagation()
+                  onDelete()
+                  setIsMenuOpen(false)
+                }}
+                onStar={(e: { stopPropagation: () => void }) => {
+                  e?.stopPropagation()
+                  onStar()
+                  setIsMenuOpen(false)
+                }}
+              />
+            )}
           </div>
         </div>
       </td>
