@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         String     @default("CUSTOMER") // CUSTOMER | ADMIN
+  phone        String?
+  address      String?
+  createdAt    DateTime   @default(now())
+
+  favorites    Favorite[]
+  orders       Order[]
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  slug      String    @unique
+  imageUrl  String
+  sortOrder Int       @default(0)
+
+  products  Product[]
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  imageUrl    String
+  badge       String?  // BESTSELLER | POPULAR | SAVE 15%
+  rating      Float    @default(4.8)
+  isAvailable Boolean  @default(true)
+  isFeatured  Boolean  @default(false)
+  categoryId  Int
+  createdAt   DateTime @default(now())
+
+  category    Category    @relation(fields: [categoryId], references: [id])
+  favorites   Favorite[]
+  orderItems  OrderItem[]
+}
+
+model Favorite {
+  id        Int @id @default(autoincrement())
+  userId    Int
+  productId Int
+
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id              Int         @id @default(autoincrement())
+  userId          Int?
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  deliveryAddress String
+  paymentMethod   String      @default("CASH") // CASH | CARD_ON_DELIVERY
+  status          String      @default("PENDING") // PENDING | PREPARING | COMPLETED | CANCELLED
+  total           Float
+  createdAt       DateTime    @default(now())
+
+  user            User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int
+  unitPrice Float
+  notes     String?
+
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+model Coupon {
+  id             Int      @id @default(autoincrement())
+  code           String   @unique
+  discountType   String   @default("PERCENTAGE") // PERCENTAGE | FIXED
+  discountValue  Float
+  minOrderAmount Float    @default(0)
+  maxUses        Int      @default(-1) // -1 = ilimitado
+  usedCount      Int      @default(0)
+  expiresAt      DateTime?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  @@map("coupons")
+}
