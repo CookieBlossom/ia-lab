@@ -140,7 +140,7 @@ export default function Admin() {
       fetchData();
       showToast('Estado del pedido actualizado', 'success');
     } catch (_err) {
-      showToast('Error al actualizar estado', 'error');
+      showToast('Error al actualizar estado', 'error'); 
     }
   };
 
