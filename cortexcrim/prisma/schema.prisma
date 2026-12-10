@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Region {
+  id         String          @id // FIPS code (ej: "06", "48")
+  name       String          // ej: "California"
+  population Int?
+  incidents  CrimeIncident[]
+
+  @@map("regions")
+}
+
+model CrimeCategory {
+  id          String          @id // ej: "theft", "cybercrime"
+  name        String          // ej: "Hurto"
+  colorToken  String          // ej: "#7C3AED"
+  incidents   CrimeIncident[]
+
+  @@map("crime_categories")
+}
+
+model CrimeIncident {
+  id            Int           @id @default(autoincrement())
+  caseCode      String        @unique // ej: "CRM-2026-00412"
+  occurredAt    DateTime
+  regionId      String
+  categoryId    String
+  severity      String        @default("MEDIUM") // LOW | MEDIUM | HIGH
+  status        String        @default("OPEN")   // OPEN | INVESTIGATING | RESOLVED
+  estimatedLoss Float?
+  source        String        @default("MANUAL") // MANUAL | CSV_IMPORT | SYNTHETIC
+  createdAt     DateTime      @default(now())
+
+  region        Region        @relation(fields: [regionId], references: [id])
+  category      CrimeCategory @relation(fields: [categoryId], references: [id])
+
+  @@index([occurredAt])
+  @@index([regionId])
+  @@index([categoryId])
+  @@map("crime_incidents")
+}
+
+model ImportBatch {
+  id         Int      @id @default(autoincrement())
+  fileName   String
+  totalRows  Int
+  importedAt DateTime @default(now())
+
+  @@map("import_batches")
+}
